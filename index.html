@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报表导出预览</title>
+<style>
+body{margin:0;background:#111827;color:white;font:16px/1.65 system-ui}
+main{max-width:32rem;margin:10vh auto;padding:20px}
+p{color:#c2d2ec}form{display:grid;gap:16px}
+button,input{padding:12px;border:1px solid #759ace;border-radius:8px;background:#192841;color:white;font:inherit;min-width:0}
+button{background:#164cc3;cursor:pointer}button:hover{background:#225ddd}
+:focus-visible{outline:2px solid #fbbf24;outline-offset:4px}
+[aria-invalid=true]{border-color:#ff95ab}
+</style>
+<main>
+<h1>报表导出预览</h1>
+<p id="hint">请输入1至5000的整数。仅供预览，不会生成文件。</p>
+<form>
+<label for="rows">报表条数</label>
+<input id="rows" inputmode="numeric" aria-describedby="hint result">
+<button>预览</button>
+<output id="result" role="status"></output>
+</form>
+</main>
+<script type="module">
+import { preview } from './limit.mjs'
+const input = document.querySelector('input')
+const result = document.querySelector('output')
+input.oninput = () => {
+  input.removeAttribute('aria-invalid')
+  result.textContent = ''
+}
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  let valid = false
+  result.textContent = preview(input.value, () => {valid = true})
+  input.setAttribute('aria-invalid', String(!valid))
+  if (!valid) input.focus()
+}
+</script>
+</html>

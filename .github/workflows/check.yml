@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: 22
       - run: node --test
+      - run: npm ci --ignore-scripts
+      - run: node browser.mjs
